@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script de vente — Accélération Toulouse · BoostMentor</title>
+<meta name="description" content="Script de vente complet pour Accélération Toulouse, événement entrepreneurial du 6 juin. Méthodologie BoostMentor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-base: #0a0a0e;
+  --bg-deeper: #060608;
+  --bg-elevated: #12121a;
+  --bg-card: #14141c;
+  --silver-bright: #e8e8ec;
+  --silver: #c8c8d0;
+  --silver-mid: #b0b0bc;
+  --silver-dim: #8a8a92;
+  --charcoal: #5a5a62;
+  --charcoal-deep: #3a3a42;
+  --charcoal-darker: #2a2a30;
+  --line-faint: rgba(255,255,255,0.06);
+  --line-soft: rgba(255,255,255,0.12);
+  --line-mid: rgba(255,255,255,0.2);
+  --white: #ffffff;
+  --accent-glow: rgba(200, 200, 208, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--silver);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ====== ATMOSPHERIC BACKGROUND ====== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(200, 200, 208, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 60%, rgba(90, 90, 98, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 90%, rgba(74, 74, 82, 0.06) 0%, transparent 60%),
+    linear-gradient(180deg, #0e0e12 0%, #060608 50%, #0a0a0e 100%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-radial-gradient(circle at 0 0, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 50px);
+  background-size: 50px 50px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ====== TYPOGRAPHY HELPERS ====== */
+.serif {
+  font-family: 'Fraunces', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 300;
+}
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+
+.fine-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--silver-dim) 30%, var(--silver-dim) 70%, transparent 100%);
+  opacity: 0.4;
+}
+
+/* ====== NAV ====== */
+.topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(6, 6, 8, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line-faint);
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar-brand {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver-bright);
+}
+
+.topbar-brand .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--silver);
+  border-radius: 50%;
+  margin: 0 12px 2px;
+  vertical-align: middle;
+}
+
+.topbar-meta {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 13px;
+  color: var(--silver-dim);
+  letter-spacing: 0.04em;
+}
+
+/* ====== COVER ====== */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 120px 80px 80px;
+  position: relative;
+}
+
+.cover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  font-weight: 600;
+}
+
+.cover-header-left,
+.cover-header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.cover-header .micro-line {
+  width: 32px;
+  height: 1px;
+  background: var(--silver-dim);
+  opacity: 0.6;
+}
+
+.cover-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -20px;
+}
+
+.cover-eyebrow {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 19px;
+  color: var(--silver-mid);
+  letter-spacing: 0.05em;
+  margin-bottom: 36px;
+}
+
+.cover-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;
+  font-size: clamp(56px, 10vw, 156px);
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.cover-title .accent {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  color: var(--silver);
+  display: block;
+  font-size: 0.42em;
+  margin-top: 24px;
+  letter-spacing: 0.01em;
+}
+
+.cover-divider {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(180deg, transparent 0%, var(--silver-dim) 50%, transparent 100%);
+  margin: 44px 0;
+}
+
+.cover-subtitle {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(18px, 2.2vw, 24px);
+  color: var(--silver);
+  letter-spacing: 0.02em;
+  max-width: 620px;
+  line-height: 1.5;
+}
+
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+  letter-spacing: 0.04em;
+}
+
+.cover-footer-meta {
+  display: flex;
+  gap: 60px;
+}
+
+.cover-footer-meta span {
+  display: block;
+}
+
+.cover-footer-meta .label {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  opacity: 0.7;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.cover-footer-meta .value {
+  color: var(--silver-bright);
+  font-size: 15px;
+}
+
+/* ====== TOC ====== */
+.toc-section {
+  padding: 100px 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.toc-header {
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+  margin-bottom: 60px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.toc-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 36px;
+  color: var(--silver-bright);
+  letter-spacing: -0.01em;
+}
+
+.toc-meta {
+  margin-left: auto;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line-faint);
+}
+
+.toc-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line-faint);
+  text-decoration: none;
+  color: var(--silver);
+  transition: all 0.3s ease;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.toc-item:nth-child(odd) {
+  border-right: 1px solid var(--line-faint);
+  padding-right: 32px;
+}
+
+.toc-item:nth-child(even) {
+  padding-left: 32px;
+}
+
+.toc-item:hover {
+  color: var(--white);
+  background: rgba(255,255,255,0.02);
+}
+
+.toc-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--silver-dim);
+}
+
+.toc-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.toc-arrow {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--silver-dim);
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.toc-item:hover .toc-arrow {
+  transform: translateX(6px);
+  color: var(--white);
+}
+
+/* ====== SECTIONS ====== */
+section.phase {
+  padding: 120px 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+  margin-bottom: 64px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.section-header-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 26px;
+  color: var(--silver-dim);
+  flex-shrink: 0;
+}
+
+.section-header-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 4.5vw, 64px);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.section-header-tag {
+  margin-left: auto;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--silver-dim);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.section-intro {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--silver-bright);
+  max-width: 760px;
+  margin-bottom: 60px;
+  letter-spacing: -0.005em;
+}
+
+.section-intro em {
+  font-style: italic;
+  color: var(--white);
+  font-weight: 400;
+}
+
+/* ====== SUB-BLOCKS ====== */
+.subblock {
+  margin-bottom: 56px;
+}
+
+.subblock-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.subblock-label .num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+}
+
+.subblock-label .micro-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+  max-width: 60px;
+}
+
+.subblock-label .text {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver-mid);
+}
+
+.subblock-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  color: var(--silver-bright);
+  margin-bottom: 20px;
+}
+
+.subblock-desc {
+  font-size: 15px;
+  color: var(--silver-mid);
+  margin-bottom: 24px;
+  max-width: 720px;
+  line-height: 1.65;
+}
+
+/* ====== SCRIPT QUOTE (the actual lines to be said) ====== */
+.script-quote {
+  background: var(--bg-card);
+  border-left: 2px solid var(--silver);
+  padding: 28px 36px;
+  margin: 20px 0;
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--silver-bright);
+  letter-spacing: -0.005em;
+  position: relative;
+}
+
+.script-quote::before {
+  content: '«';
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--silver-dim);
+  opacity: 0.5;
+}
+
+.script-quote p + p {
+  margin-top: 14px;
+}
+
+.script-quote strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.script-direction {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+  margin: 16px 0 16px 8px;
+  letter-spacing: 0.01em;
+}
+
+.script-direction::before {
+  content: '→ ';
+  color: var(--silver);
+  margin-right: 6px;
+}
+
+/* ====== BRANCH (if/else paths) ====== */
+.branch {
+  margin: 24px 0;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-faint);
+}
+
+.branch-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  margin-bottom: 12px;
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--line-soft);
+}
+
+.branch-label.positive { color: var(--silver-bright); border-color: var(--silver-dim); }
+.branch-label.negative { color: var(--silver-dim); }
+
+/* ====== OBJECTION CARD ====== */
+.objection-grid {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 40px;
+}
+
+.objection {
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line-faint);
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 32px;
+}
+
+.objection-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 22px;
+  color: var(--silver-dim);
+}
+
+.objection-trigger {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--silver-bright);
+  margin-bottom: 16px;
+  letter-spacing: -0.005em;
+}
+
+.objection-trigger::before {
+  content: 'Si le prospect dit : ';
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--silver-dim);
+  font-size: 13px;
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ====== RULES TABLE (do/dont — annexe, 2 colonnes contenu) ====== */
+.rules-table {
+  margin-top: 60px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.rules-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line-faint);
+  align-items: start;
+}
+
+.rules-row.head {
+  padding: 16px 0;
+}
+
+.rules-row.head .col {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+}
+
+.rules-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 20px;
+  color: var(--silver-dim);
+}
+
+.rules-bad {
+  color: var(--silver-dim);
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: line-through;
+  text-decoration-color: var(--charcoal);
+}
+
+.rules-good {
+  color: var(--silver-bright);
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* ====== RULES LIST (préambule, 1 colonne contenu) ====== */
+.rules-list {
+  margin-top: 40px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.rules-list .rules-row {
+  grid-template-columns: 40px 1fr;
+}
+
+.rules-list .rules-good {
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* ====== CTA FINAL BLOCK ====== */
+.final-cta {
+  margin: 120px auto 80px;
+  max-width: 900px;
+  padding: 80px 60px;
+  text-align: center;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-deeper);
+  position: relative;
+}
+
+.final-cta::before,
+.final-cta::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-color: var(--silver-dim);
+  border-style: solid;
+  border-width: 0;
+}
+
+.final-cta::before {
+  top: -1px; left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.final-cta::after {
+  bottom: -1px; right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+.final-cta-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  margin-bottom: 32px;
+}
+
+.final-cta-text {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.25;
+  color: var(--white);
+  letter-spacing: -0.015em;
+  margin-bottom: 32px;
+}
+
+.final-cta-note {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 15px;
+  color: var(--silver-dim);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ====== ENDPAGE ====== */
+.endpage {
+  padding: 80px 80px 60px;
+  text-align: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.endpage-mark {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--silver-dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+
+.endpage-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--silver-dim);
+  margin: 0 auto 24px;
+  opacity: 0.5;
+}
+
+.endpage-meta {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--silver-dim);
+  opacity: 0.7;
+}
+
+/* ====== REVEAL ANIM ====== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+  .topbar { padding: 14px 20px; }
+  .topbar-brand { font-size: 12px; letter-spacing: 0.14em; }
+  .topbar-meta { display: none; }
+  .cover { padding: 100px 28px 60px; }
+  .cover-header { font-size: 9px; gap: 12px; }
+  .cover-header-left,
+  .cover-header-right { gap: 10px; }
+  .cover-header .micro-line { width: 20px; }
+  .cover-eyebrow { font-size: 15px; }
+  .cover-footer { flex-direction: column; align-items: flex-start; gap: 32px; }
+  .cover-footer-meta { gap: 32px; flex-wrap: wrap; }
+  section.phase { padding: 80px 28px; }
+  .toc-section { padding: 80px 28px; }
+  .section-header { gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
+  .section-header-tag { margin-left: 0; width: 100%; }
+  .section-intro { font-size: 18px; margin-bottom: 40px; }
+  .script-quote { padding: 22px 22px 22px 34px; font-size: 16px; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .toc-item:nth-child(odd) {
+    border-right: none;
+    padding-right: 8px;
+  }
+  .toc-item:nth-child(even) { padding-left: 8px; }
+  .objection { grid-template-columns: 32px 1fr; gap: 16px; }
+  .rules-row { grid-template-columns: 32px 1fr; gap: 16px 24px; }
+  .rules-list .rules-row { grid-template-columns: 32px 1fr; }
+  .rules-table .rules-row > *:nth-child(3) { grid-column: 2; }
+  .rules-bad { padding-bottom: 8px; border-bottom: 1px dashed var(--line-faint); }
+  .final-cta { padding: 48px 28px; margin: 60px 20px; }
+  .endpage { padding: 60px 28px 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<div class="topbar">
+  <div class="topbar-brand">BoostMentor<span class="dot"></span>Sales Asset</div>
+  <div class="topbar-meta">Accélération Toulouse · 06.06.2026</div>
+</div>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div class="cover-header">
+    <div class="cover-header-left">
+      <span>Document interne</span>
+      <span class="micro-line"></span>
+      <span>v1.0</span>
+    </div>
+    <div class="cover-header-right">
+      <span>Confidentiel</span>
+      <span class="micro-line"></span>
+      <span>Closing</span>
+    </div>
+  </div>
+
+  <div class="cover-main">
+    <div class="cover-eyebrow">— méthodologie de closing —</div>
+    <h1 class="cover-title">
+      Script
+      <span class="accent">de vente</span>
+    </h1>
+    <div class="cover-divider"></div>
+    <p class="cover-subtitle">
+      Système conversationnel structuré pour la conversion téléphonique<br>
+      des leads Meta Ads — événement Accélération Toulouse.
+    </p>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-footer-meta">
+      <div>
+        <div class="label">Client</div>
+        <div class="value">Accélération Toulouse</div>
+      </div>
+      <div>
+        <div class="label">Événement</div>
+        <div class="value">06 juin 2026</div>
+      </div>
+      <div>
+        <div class="label">Format</div>
+        <div class="value">Téléphone · 15 min</div>
+      </div>
+    </div>
+    <div>BoostMentor · 2026</div>
+  </div>
+</div>
+
+<div class="fine-rule"></div>
+
+<!-- ============ TOC ============ -->
+<div class="toc-section">
+  <div class="toc-header">
+    <h2 class="toc-title">Sommaire</h2>
+    <div class="toc-meta">— 7 phases · 1 annexe · 1 clôture —</div>
+  </div>
+
+  <div class="toc-grid">
+    <a href="#methodo" class="toc-item">
+      <span class="toc-num">00</span>
+      <span class="toc-label">Préambule méthodologique</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase1" class="toc-item">
+      <span class="toc-num">01</span>
+      <span class="toc-label">Connexion</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase2" class="toc-item">
+      <span class="toc-num">02</span>
+      <span class="toc-label">Qualification — 4 critères</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase3" class="toc-item">
+      <span class="toc-num">03</span>
+      <span class="toc-label">Éducation contextualisée</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase4" class="toc-item">
+      <span class="toc-num">04</span>
+      <span class="toc-label">Récapitulatif &amp; pré-close</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase5" class="toc-item">
+      <span class="toc-num">05</span>
+      <span class="toc-label">Présentation des offres</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase6" class="toc-item">
+      <span class="toc-num">06</span>
+      <span class="toc-label">Closing &amp; objections</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#phase7" class="toc-item">
+      <span class="toc-num">07</span>
+      <span class="toc-label">Inscription accompagnée</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#annexe" class="toc-item">
+      <span class="toc-num">A</span>
+      <span class="toc-label">Annexe — erreurs &amp; réflexes</span>
+      <span class="toc-arrow">→</span>
+    </a>
+    <a href="#final" class="toc-item">
+      <span class="toc-num">★</span>
+      <span class="toc-label">Le CTA PNL final</span>
+      <span class="toc-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<div class="fine-rule"></div>
+
+<!-- ============ MÉTHODO ============ -->
+<section class="phase reveal" id="methodo">
+  <div class="section-header">
+    <span class="section-header-num">00</span>
+    <h2 class="section-header-title">Préambule</h2>
+    <span class="section-header-tag">— méthodologie —</span>
+  </div>
+
+  <p class="section-intro">
+    Avant de décrocher, intégrer cette posture : <em>tu n'es pas un vendeur, tu es missionné pour remplir une salle</em>. Le prospect a déjà manifesté son intérêt en remplissant le formulaire. Ton rôle est de l'aider à franchir le pas, pas de le convaincre.
+  </p>
+
+  <div class="subblock">
+    <div class="subblock-label">
+      <span class="num">i.</span>
+      <span class="micro-rule"></span>
+      <span class="text">Posture mentale</span>
+    </div>
+    <p class="subblock-desc">
+      Tu ne perds rien à pousser. Au pire, la personne dit non. La pire issue n'est pas un refus — c'est un "je vais réfléchir" qui ne se transforme jamais en décision.
+    </p>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-label">
+      <span class="num">ii.</span>
+      <span class="micro-rule"></span>
+      <span class="text">Les six règles d'or</span>
+    </div>
+    <div class="rules-list">
+      <div class="rules-row">
+        <span class="rules-num">1.</span>
+        <span class="rules-good"><strong style="color:var(--white)">Une question à la fois.</strong> Deux questions enchaînées et l'humain répond toujours à la plus simple — tu perds l'information clé.</span>
+      </div>
+      <div class="rules-row">
+        <span class="rules-num">2.</span>
+        <span class="rules-good"><strong style="color:var(--white)">Pas de tics parasites.</strong> La clarté égale la certitude égale la vente. "Euh", "tu vois", "donc" — à éliminer.</span>
+      </div>
+      <div class="rules-row">
+        <span class="rules-num">3.</span>
+        <span class="rules-good"><strong style="color:var(--white)">Pas de justification.</strong> Face à une objection, on pose une question. On ne se défend pas.</span>
+      </div>
+      <div class="rules-row">
+        <span class="rules-num">4.</span>
+        <span class="rules-good"><strong style="color:var(--white)">"On procède", pas "je vous conseille".</strong> Tu proposes une décision, tu ne suggères pas timidement.</span>
+      </div>
+      <div class="rules-row">
+        <span class="rules-num">5.</span>
+        <span class="rules-good"><strong style="color:var(--white)">Ne jamais décrocher l'avatar.</strong> Bannir "il y a pas mal de gens qui ne sont pas familiers" — ça baisse la valeur perçue et exclut le prospect du groupe.</span>
+      </div>
+      <div class="rules-row">
+        <span class="rules-num">6.</span>
+        <span class="rules-good"><strong style="color:var(--white)">Embrasser l'objection.</strong> Reconnaître → jeter la pierre en ligne commune → responsabiliser le prospect.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 1 ============ -->
+<section class="phase reveal" id="phase1">
+  <div class="section-header">
+    <span class="section-header-num">01</span>
+    <h2 class="section-header-title">Connexion</h2>
+    <span class="section-header-tag">— 30 secondes —</span>
+  </div>
+
+  <p class="section-intro">
+    Identifier, contextualiser, valider la disponibilité réelle. <em>Ne jamais entamer un closing sur un prospect pressé.</em>
+  </p>
+
+  <div class="subblock">
+    <div class="subblock-title">Ouverture</div>
+    <div class="script-quote">
+      <p>Allô [Prénom] ?</p>
+      <p>Bonjour, c'est <strong>Mehdi</strong>, fondateur d'Accélération Toulouse. Je me permets de vous rappeler car vous venez tout juste de remplir un formulaire pour <strong>l'événement entrepreneuriat que j'organise le 6 juin à Toulouse</strong>. Ça vous parle ?</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Validation de la disponibilité</div>
+    <div class="script-quote">
+      <p>Parfait. Avant qu'on échange, <strong>est-ce que vous avez bien 10 minutes devant vous</strong>, là, tranquillement ? Parce que je vais prendre le temps de vous expliquer pourquoi j'ai créé ce mouvement et voir si c'est réellement fait pour vous.</p>
+    </div>
+    <div class="branch">
+      <span class="branch-label negative">Si non</span>
+      <div class="script-quote">
+        <p>OK pas de souci, quel créneau on bloque ensemble dans la journée ?</p>
+      </div>
+      <p class="script-direction">Replanifier. Ne jamais raccourcir le call.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Touche de positionnement</div>
+    <div class="script-quote">
+      <p>Je préfère prendre le temps d'appeler personnellement chaque personne qui remplit le formulaire plutôt que vous renvoyer sur une billetterie. Je trouve ça plus juste, vu ce qu'on construit derrière.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 2 ============ -->
+<section class="phase reveal" id="phase2">
+  <div class="section-header">
+    <span class="section-header-num">02</span>
+    <h2 class="section-header-title">Qualification</h2>
+    <span class="section-header-tag">— 4 critères, 3 minutes —</span>
+  </div>
+
+  <p class="section-intro">
+    Quatre critères, posés <em>un par un</em>. Chaque réponse alimente la phase d'éducation qui suit.
+  </p>
+
+  <div class="subblock">
+    <div class="subblock-label">
+      <span class="num">i.</span>
+      <span class="micro-rule"></span>
+      <span class="text">Critère 1 — Profil entrepreneur</span>
+    </div>
+    <div class="script-quote">
+      <p>Pour commencer, <strong>racontez-moi : qu'est-ce que vous faites dans la vie aujourd'hui</strong> ?</p>
+    </div>
+    <p class="script-direction">Écoute active. Pas de "ah ouais super". Reformuler.</p>
+    <div class="script-quote">
+      <p>OK donc vous êtes [résumé court]. <strong>Ça fait combien de temps que vous êtes là-dedans</strong> ?</p>
+      <p>Et au niveau du chiffre d'affaires aujourd'hui, <strong>vous en êtes où</strong> ? Stabilisé, en croissance, en lancement ?</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-label">
+      <span class="num">ii.</span>
+      <span class="micro-rule"></span>
+      <span class="text">Critère 2 — Conscience du ROI événementiel</span>
+    </div>
+    <div class="script-quote">
+      <p>Vous avez déjà participé à <strong>ce type d'événement entrepreneurial</strong> auparavant ?</p>
+    </div>
+    <div class="branch">
+      <span class="branch-label positive">Si oui</span>
+      <div class="script-quote">
+        <p>Qu'est-ce qui vous avait plu ou déplu ?</p>
+      </div>
+      <p class="script-direction">Tout noter — ces éléments serviront à la phase d'éducation.</p>
+    </div>
+    <div class="branch">
+      <span class="branch-label negative">Si non</span>
+      <div class="script-quote">
+        <p>OK. Et <strong>qu'est-ce qui vous a poussé à remplir le formulaire</strong> alors ?</p>
+      </div>
+      <p class="script-direction">Tu cherches le déclencheur émotionnel.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-label">
+      <span class="num">iii.</span>
+      <span class="micro-rule"></span>
+      <span class="text">Critère 3 — Disponibilité ferme</span>
+    </div>
+    <div class="script-quote">
+      <p>Le 6 juin, samedi, <strong>vous êtes disponible</strong> ?</p>
+    </div>
+    <p class="script-direction">S'il dit "je crois", "à voir", "je dois checker" — pousser :</p>
+    <div class="script-quote">
+      <p>Disponible ou pas disponible ? Je préfère qu'on soit clair tous les deux dès maintenant.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-label">
+      <span class="num">iv.</span>
+      <span class="micro-rule"></span>
+      <span class="text">Critère 4 — Engagement temps · énergie · finances</span>
+    </div>
+    <div class="script-quote">
+      <p>Dernière question avant qu'on rentre dans le détail : <strong>si dans cet appel je vous montre par A + B que cet événement est pertinent pour votre activité, est-ce qu'il y a quoi que ce soit qui ferait que vous ne pourriez pas nous rejoindre le 6 juin</strong> ?</p>
+    </div>
+    <p class="script-direction">Réponse type : "Bah faut voir le prix" / "ça dépend" / "non rien".</p>
+    <div class="script-quote">
+      <p>OK. Et vous êtes prêt à <strong>investir du temps, de l'énergie et un peu de finances</strong> pour faire passer un cap à votre business cette année ? Parce que c'est un point important pour moi.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 3 ============ -->
+<section class="phase reveal" id="phase3">
+  <div class="section-header">
+    <span class="section-header-num">03</span>
+    <h2 class="section-header-title">Éducation</h2>
+    <span class="section-header-tag">— 5 minutes · contextualisée —</span>
+  </div>
+
+  <p class="section-intro">
+    Lier les inefficacités relevées en qualification aux bénéfices rationnels et émotionnels de l'événement. <em>On parle de son business, pas de l'événement.</em>
+  </p>
+
+  <div class="subblock">
+    <div class="subblock-title">Le pitch fondateur</div>
+    <p class="subblock-desc">À raccourcir selon le profil et le temps disponible. L'objectif n'est pas de tout dire, c'est de planter la légitimité.</p>
+    <div class="script-quote">
+      <p>Bah écoutez, je vais vous expliquer pourquoi j'ai créé ça.</p>
+      <p>J'arrive sur mes 30 ans, ça fait 10 ans que j'entreprends. Mes plus gros déclics, je les ai eus dans des séminaires — mais quasiment <strong>toujours à l'étranger</strong> : États-Unis, Londres, Dubaï. En France je voyais deux extrêmes : soit des événements chers avec peu de valeur réelle, soit du motivationnel pur où on applaudit deux heures et où le lendemain rien ne change.</p>
+      <p>Donc j'ai voulu créer <strong>l'événement que j'aurais voulu trouver moi-même à Toulouse</strong>. Un seul critère pour sélectionner les intervenants : <strong>ce qu'ils enseignent doit être applicable le soir même</strong> dans le business de la personne qui les écoute.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Les quatre intervenants</div>
+    <div class="script-quote">
+      <p>Concrètement, le 6 juin de 13h à 19h, dans un cinéma à Toulouse, vous avez <strong>4 intervenants experts dans 4 domaines complémentaires</strong> :</p>
+      <p><strong>Clément Chaplain</strong> — l'art de la persuasion et de la vente. Très jeune, énormément de résultats, et surtout il sait transmettre.</p>
+      <p><strong>Kanna</strong> — art oratoire et prise de parole, conférencière au Grand Rex. Comment construire un message à impact.</p>
+      <p><strong>Adrien</strong>, qui vient spécialement de Paris — stratégie d'entreprise, structuration du temps et de l'énergie.</p>
+      <p><strong>Stéphanie</strong> — 20 ans dans le stylisme et la maroquinerie, elle parle de l'image de marque personnelle sur les réseaux.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Lien personnalisé — selon le profil</div>
+    <p class="subblock-desc">Reprends les mots exacts du prospect. C'est ce qui transforme l'éducation en pitch sur-mesure.</p>
+
+    <div class="branch">
+      <span class="branch-label">Si "j'ai du mal à trouver des clients"</span>
+      <div class="script-quote">
+        <p>Et justement, vous m'avez dit tout à l'heure que vous étiez en train de stabiliser votre chiffre d'affaires. <strong>Clément intervient pile sur ce sujet</strong> : comment fermer plus de ventes. C'est exactement ce qui peut débloquer votre cap.</p>
+      </div>
+    </div>
+
+    <div class="branch">
+      <span class="branch-label">Si "je veux développer mon image / mes réseaux"</span>
+      <div class="script-quote">
+        <p>Vous m'avez parlé de personal branding. <strong>C'est exactement le sujet de Stéphanie</strong>. Et son parallèle est fort : comme on adapte une tenue à une morphologie, on adapte son image à son marché.</p>
+      </div>
+    </div>
+
+    <div class="branch">
+      <span class="branch-label">Si "je suis solo / je manque de réseau"</span>
+      <div class="script-quote">
+        <p>C'est exactement le point central de l'événement. <strong>Après 19h, on bascule sur une phase networking limitée à 20% des participants</strong> pour favoriser des vraies connexions, pas du badge VIP. Et personnellement, tous les plus gros deals que j'ai faits dans ma vie viennent de rencontres comme celle-là.</p>
+      </div>
+    </div>
+
+    <div class="branch">
+      <span class="branch-label">Si "j'ai fait un séminaire trop motivationnel"</span>
+      <div class="script-quote">
+        <p>C'est exactement ce que j'ai voulu fuir. Ici, <strong>zéro storytelling vide, zéro applaudissement entre les interventions</strong>. Que du concret, applicable le soir même.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 4 ============ -->
+<section class="phase reveal" id="phase4">
+  <div class="section-header">
+    <span class="section-header-num">04</span>
+    <h2 class="section-header-title">Récapitulatif</h2>
+    <span class="section-header-tag">— 1 minute · pré-close —</span>
+  </div>
+
+  <p class="section-intro">
+    Reformuler tous les éléments. Faire valider verbalement. <em>Puis poser la garantie inversée à 1 000 €</em> pour ancrer un référentiel élevé avant d'annoncer le prix réel.
+  </p>
+
+  <div class="subblock">
+    <div class="subblock-title">Récapitulatif</div>
+    <div class="script-quote">
+      <p>Bon, je récap ce que vous m'avez partagé.</p>
+      <p>Vous êtes [activité] depuis [X temps], vous êtes en train de [stabiliser / scaler / lancer], vous voulez [résoudre tel problème], vous êtes disponible le 6 juin, et vous m'avez dit que vous êtes prêt à investir du temps, de l'énergie et de l'argent si je vous montre que c'est pertinent.</p>
+      <p><strong>C'est bien ça</strong> ?</p>
+    </div>
+    <p class="script-direction">Attendre le "oui" verbal explicite.</p>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Pré-close à la garantie inversée</div>
+    <div class="script-quote">
+      <p>Dernière question avant que je vous présente les deux options.</p>
+      <p><strong>Si je vous disais que l'événement est à 1 000 €</strong>, mais qu'en contrepartie vous aviez la garantie écrite, légale, que les conseils que vous allez recevoir des quatre intervenants vous feront gagner plus de 1 000 € dans les 30 jours qui suivent — vous me diriez que c'est un investissement pertinent ou pas ?</p>
+    </div>
+    <p class="script-direction">Réponse quasi-systématique : "oui si vraiment c'est garanti".</p>
+    <div class="script-quote">
+      <p>OK. Bah l'événement n'est <strong>pas à 1 000 €</strong>. Il est à <strong>89 €</strong>.</p>
+      <p>Et la raison pour laquelle on l'a mis à ce prix-là, c'est qu'on veut le rendre <strong>accessible</strong> à tous les entrepreneurs qui payent des masterminds à plusieurs milliers d'euros pour finalement repartir avec du coaching motivationnel.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 5 ============ -->
+<section class="phase reveal" id="phase5">
+  <div class="section-header">
+    <span class="section-header-num">05</span>
+    <h2 class="section-header-title">Offres</h2>
+    <span class="section-header-tag">— 2 minutes —</span>
+  </div>
+
+  <p class="section-intro">
+    Présenter <em>les deux options sans recommander</em>. Puis poser la question : laquelle <em>il</em> préfère. Le prospect choisit, ne subit pas.
+  </p>
+
+  <div class="subblock">
+    <div class="script-quote">
+      <p>Maintenant, vous avez <strong>deux solutions</strong>.</p>
+      <p><strong>La première — la place Standard à 89 €.</strong> Vous avez la journée complète de 13h à 19h, les 4 interventions, vous repartez avec tout le contenu.</p>
+      <p><strong>La deuxième — la place VIP à 150 €.</strong> Vous avez tout ce qui est dans la Standard, plus :</p>
+      <p>· La <strong>soirée networking après 19h</strong> — limitée à 20% des participants, avec traiteur, où vous pouvez réellement créer des partenariats et fermer des deals.</p>
+      <p>· Une <strong>interview offerte par Lavoute Studio</strong> pour booster votre visibilité sur les réseaux.</p>
+      <p>· Une <strong>heure de coaching one-to-one</strong> offerte avec l'un des intervenants après l'événement.</p>
+      <p>Sur le dernier événement, on a eu des gens qui ont trouvé des clients dans la journée, <strong>deux personnes qui ont signé un partenariat le soir même</strong>, et des collaborations qui continuent encore aujourd'hui.</p>
+      <p>Honnêtement, par rapport à votre profil et à ce que vous m'avez partagé, je vois clairement laquelle des deux serait la plus pertinente pour vous — mais je préfère que vous me le disiez : <strong>vous, vous penchez vers laquelle</strong> ?</p>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 6 ============ -->
+<section class="phase reveal" id="phase6">
+  <div class="section-header">
+    <span class="section-header-num">06</span>
+    <h2 class="section-header-title">Closing</h2>
+    <span class="section-header-tag">— traitement des objections —</span>
+  </div>
+
+  <p class="section-intro">
+    Cinq objections couvrent <em>95% des cas</em>. Pour chacune : on embrasse, on jette la pierre en ligne commune, on responsabilise.
+  </p>
+
+  <div class="objection-grid">
+
+    <div class="objection">
+      <span class="objection-num">01</span>
+      <div>
+        <div class="objection-trigger">« Je vais réfléchir »</div>
+        <div class="script-quote">
+          <p>Je vous arrête juste une seconde, <strong>vous me permettez d'être honnête avec vous</strong> ?</p>
+          <p>En vrai, 95% des gens qui me disent "je vais réfléchir" ne le font pas. C'est pas méchant — vous êtes entrepreneur, vous avez 30 trucs à gérer, ça va passer dans un coin de votre tête et puis ça va s'effacer. Et c'est normal.</p>
+          <p>Donc là vous avez deux options : soit vous me dites "je vais réfléchir" et on est d'accord que la place sera prise par quelqu'un d'autre d'ici 48h, soit on prend cette responsabilité ensemble <strong>maintenant</strong>, on procède à votre inscription, ça prend 5 minutes, je vous accompagne.</p>
+          <p><strong>Comment agirait le [Prénom] qui agit pour son entreprise, pour son futur, là, sur cette décision</strong> ?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="objection">
+      <span class="objection-num">02</span>
+      <div>
+        <div class="objection-trigger">« C'est trop cher »</div>
+        <div class="script-quote">
+          <p>Je comprends. <strong>Vous me dites "trop cher" par rapport à quoi exactement</strong> ?</p>
+        </div>
+        <p class="script-direction">Écoute. Souvent il n'a pas de point de comparaison.</p>
+        <div class="script-quote">
+          <p>OK. Vous m'avez dit que vous êtes [X activité], que vous faites [X CA]. <strong>Si demain un seul client supplémentaire vous rapporte 500, 1 000 ou 2 000 € grâce à une rencontre faite sur place</strong>, est-ce que les 150 € deviennent un investissement ou un coût ?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="objection">
+      <span class="objection-num">03</span>
+      <div>
+        <div class="objection-trigger">« Je dois en parler à mon associé / ma conjointe »</div>
+        <div class="script-quote">
+          <p>Bien sûr. Une question : <strong>vous, dans votre tête, vous y allez ou pas</strong> ? Parce que si c'est non de votre côté, on en reste là. Si c'est oui, on bloque la place maintenant et vous avez 24h pour confirmer avec [associé/conjoint]. Comme ça la place ne saute pas. Ça vous va ?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="objection">
+      <span class="objection-num">04</span>
+      <div>
+        <div class="objection-trigger">« J'ai déjà été déçu par ce genre d'événement »</div>
+        <div class="script-quote">
+          <p>Ouais, je comprends. <strong>Et vous pensez que je prendrais le temps de vous appeler personnellement, à 18h un mardi soir, pour vous vendre du rêve à 89 € la place</strong> ? On parle pas du même business model, vous voyez.</p>
+          <p>Ce que je vous propose, c'est concret, local, mesurable. Si vous voulez, je peux même vous envoyer <strong>des témoignages écrits des participants du dernier événement</strong>, vous lisez, et on se rappelle dans une heure pour finaliser. Ça vous va ?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="objection">
+      <span class="objection-num">05</span>
+      <div>
+        <div class="objection-trigger">« Je dois voir mon planning »</div>
+        <div class="script-quote">
+          <p>OK. Là vous l'avez devant vous ? On regarde ensemble. <strong>Le 6 juin, samedi, 13h-19h</strong>. Qu'est-ce que vous voyez ?</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ PHASE 7 ============ -->
+<section class="phase reveal" id="phase7">
+  <div class="section-header">
+    <span class="section-header-num">07</span>
+    <h2 class="section-header-title">Inscription</h2>
+    <span class="section-header-tag">— accompagnée · 5 minutes —</span>
+  </div>
+
+  <p class="section-intro">
+    Règle absolue : <em>ne jamais envoyer un lien et raccrocher</em>. Toujours rester en ligne pendant l'inscription. C'est ce qui transforme une intention en transaction.
+  </p>
+
+  <div class="subblock">
+    <div class="subblock-title">Ouverture du paiement</div>
+    <div class="script-quote">
+      <p>Parfait. Félicitations pour la décision, sincèrement — c'est exactement la mentalité qu'on cherche dans cet événement.</p>
+      <p>On va procéder à votre inscription ensemble. <strong>Vous avez bien 5 minutes devant vous</strong>, là, tranquille ?</p>
+      <p>Je vous envoie le lien sur WhatsApp tout de suite, <strong>vous me dites quand vous l'avez reçu</strong>.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Guidage étape par étape</div>
+    <div class="script-quote">
+      <p>OK vous l'avez. Cliquez dessus, vous arrivez sur la page de paiement. <strong>Vous voyez bien la mention "VIP à 150 €" / "Standard à 89 €"</strong> ?</p>
+    </div>
+    <p class="script-direction">Le guider — nom, mail, paiement — en restant à l'oral.</p>
+    <div class="script-quote">
+      <p>Parfait. <strong>Confirmez-moi quand le paiement est validé</strong>, je veux être sûr que tout passe bien.</p>
+    </div>
+  </div>
+
+  <div class="subblock">
+    <div class="subblock-title">Clôture</div>
+    <div class="script-quote">
+      <p>Top, c'est validé. Vous allez recevoir un mail de confirmation dans la minute avec toutes les infos pratiques. <strong>Le 6 juin, on se retrouve à 13h devant le cinéma</strong>. D'ici là, je vous envoie l'Instagram de l'événement et le mien personnel, ça vous donne l'ambiance.</p>
+      <p>Bienvenue dans Accélération Toulouse. À très vite.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ ANNEXE ============ -->
+<section class="phase reveal" id="annexe">
+  <div class="section-header">
+    <span class="section-header-num">A</span>
+    <h2 class="section-header-title">Annexe</h2>
+    <span class="section-header-tag">— erreurs &amp; réflexes —</span>
+  </div>
+
+  <p class="section-intro">
+    Les huit dérapages les plus fréquents observés en RP, et leur formulation corrigée. <em>À relire avant chaque session de closing.</em>
+  </p>
+
+  <div class="rules-table">
+    <div class="rules-row head">
+      <span></span>
+      <span class="col">Erreur fréquente</span>
+      <span class="col">Bon réflexe</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">1.</span>
+      <span class="rules-bad">« Je vous conseille de prendre votre place »</span>
+      <span class="rules-good">« On procède maintenant à votre inscription »</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">2.</span>
+      <span class="rules-bad">« Pas mal de gens ne sont pas familiers avec ça »</span>
+      <span class="rules-good">Rien. On ne décroche pas l'avatar.</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">3.</span>
+      <span class="rules-bad">« Ouais ça dépend, hein, je sais pas… »</span>
+      <span class="rules-good">« Disponible ou pas disponible ? »</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">4.</span>
+      <span class="rules-bad">Justifier le prix dès l'objection</span>
+      <span class="rules-good">Poser une question : « Par rapport à quoi ? »</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">5.</span>
+      <span class="rules-bad">Envoyer le lien et raccrocher</span>
+      <span class="rules-good">« Vous avez 5 minutes ? On fait ensemble. »</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">6.</span>
+      <span class="rules-bad">Deux questions enchaînées en une phrase</span>
+      <span class="rules-good">Une question. Pause. Réponse. Une question.</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">7.</span>
+      <span class="rules-bad">« Deux gars ont signé un business plan le soir même »</span>
+      <span class="rules-good">« Des clients trouvés, des deals signés sur place »</span>
+    </div>
+    <div class="rules-row">
+      <span class="rules-num">8.</span>
+      <span class="rules-bad">« Le mouvement » sans contexte préalable</span>
+      <span class="rules-good">« L'événement du 6 juin que j'organise à Toulouse »</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="final">
+  <div class="final-cta reveal">
+    <div class="final-cta-eyebrow">— PNL · la phrase qui ferme —</div>
+    <div class="final-cta-text">
+      « Comment agirait<br>
+      le [Prénom] qui agit<br>
+      pour son entreprise,<br>
+      pour son futur,<br>
+      là, maintenant ? »
+    </div>
+    <div class="final-cta-note">
+      Cette question retire la pression, place la décision sur ses propres valeurs, et le sort de la posture du prospect pour le mettre dans celle du décideur. Elle convertit dans 80% des cas.
+    </div>
+  </div>
+</section>
+
+<div class="fine-rule"></div>
+
+<!-- ============ ENDPAGE ============ -->
+<div class="endpage">
+  <div class="endpage-mark serif">— fin du document —</div>
+  <div class="endpage-divider"></div>
+  <div class="endpage-meta">
+    BoostMentor · Sales Asset · v1.0 · Mai 2026
+  </div>
+</div>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+    }
+  });
+}, { threshold: 0.05, rootMargin: '0px 0px -80px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
